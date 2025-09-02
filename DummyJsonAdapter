@@ -1,0 +1,21 @@
+global class DummyJsonAdapter extends DataSource.Provider {
+
+    // Authentication type (Anonymous for now)
+    global override List<DataSource.AuthenticationCapability> getAuthenticationCapabilities() {
+        return new List<DataSource.AuthenticationCapability>{
+            DataSource.AuthenticationCapability.ANONYMOUS
+        };
+    }
+
+    // Capabilities supported
+    global override List<DataSource.Capability> getCapabilities() {
+        return new List<DataSource.Capability>{
+            DataSource.Capability.ROW_QUERY
+        };
+    }
+
+    // Create the connection (pass connection params)
+    global override DataSource.Connection getConnection(DataSource.ConnectionParams params) {
+        return new DummyJsonConnection(params);
+    }
+}
